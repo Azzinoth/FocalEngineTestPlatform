@@ -6,7 +6,7 @@ set(CMAKE_CONFIGURATION_TYPES Debug Release)
 
 # set the project name
 project(FETestPlatform LANGUAGES CXX)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # set different compiler flags depending on build type
@@ -342,12 +342,4 @@ add_custom_command(TARGET FETestPlatform POST_BUILD
 		COMMENT "Copying all other Tesseract dependency DLLs to the build directory"
 )
 
-add_custom_command(TARGET FETestPlatform PRE_BUILD
-    COMMAND ${CMAKE_COMMAND}
-        -D PROJECT_VERSION_PREFIX=FETestPlatform_
-        -D PROJECT_VERSION_MAJOR=0
-        -D PROJECT_VERSION_MINOR=0
-        -D PROJECT_VERSION_PATCH=7
-        -D PROJECT_VERSION_DIR=${CMAKE_CURRENT_SOURCE_DIR}/VersionInfo
-        -P ${CMAKE_CURRENT_SOURCE_DIR}/VersionInfo/UpdateProjectVersion.cmake
-)
+fe_add_version_info(FETestPlatform FETestPlatform_ 0.0.7)

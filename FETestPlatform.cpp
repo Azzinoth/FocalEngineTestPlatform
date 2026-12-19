@@ -2,7 +2,7 @@
 using namespace FocalEngine;
 
 #include "VersionInfo/FETestPlatform_Version.h"
-#include "VersionInfo/FEVersionInfo.h"
+#include "SubSystems/FEBasicApplication/VersionInfo/FEVersionInfo.h"
 #include "Windows/NodeArea/NodeAreaWindowManager.h"
 #include "SubSystems/TestManager.h"
 #include "SubSystems/NodeSystem/CustomNodes/Images/ImageLiteralNode.h"
